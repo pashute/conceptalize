@@ -1,15 +1,34 @@
 class ConceptalizeApp {
     constructor() {
+        console.log('Initializing ConceptalizeApp');
+        
+        // Initialize columns
+        const mainContent = document.querySelector('.main-content');
         this.columns = {
-            discussion: document.querySelector('.discussion'),
-            analysis: document.querySelector('.analysis'),
-            concepts: document.querySelector('.concepts')
+            discussion: mainContent.querySelector('#discussion'),
+            analysis: mainContent.querySelector('#analysis'),
+            concepts: mainContent.querySelector('#concepts')
         };
+        
+        // Debug: Check if columns are found
+        console.log('Columns found:', this.columns);
+        Object.keys(this.columns).forEach(key => {
+            if (!this.columns[key]) {
+                console.error(`Column with ID ${key} not found!`);
+            }
+        });
+        
+        // Initialize buttons
         this.columnToggles = document.querySelectorAll('.column-toggle');
         this.tabButtons = document.querySelectorAll('.tab-button');
-
+        
+        // Debug: Check if toggle buttons are found
+        console.log('Toggle buttons found:', this.columnToggles.length);
+        
+        // Initialize event listeners
         this.initializeEventListeners();
         this.checkColumnVisibility();
+    }
     }
 
     initializeEventListeners() {
@@ -26,23 +45,58 @@ class ConceptalizeApp {
     }
 
     toggleColumn(toggleButton) {
+        console.log('Toggle button clicked:', toggleButton.dataset.column);
+        
+        // Get icons
+        const iconsContainer = toggleButton.querySelector('div');
+        const eyeIcon = iconsContainer.querySelector('svg:first-child');
+        const eyeSlashIcon = iconsContainer.querySelector('svg:last-child');
+        
+        // Validate icons
+        if (!eyeIcon || !eyeSlashIcon) {
+            console.error('Missing icons in toggle button');
+            return;
+        }
+        
         const columnId = toggleButton.dataset.column;
         const column = this.columns[columnId];
-        const icon = toggleButton.querySelector('svg');
+        
+        // Validate column
+        if (!column) {
+            console.error(`Column ${columnId} not found in columns object`);
+            return;
+        }
+        
+        console.log('Current column display:', column.style.display);
 
+        // Toggle column visibility
         if (column.style.display === 'none' || !column.style.display) {
             column.style.display = 'flex';
-            icon.classList.remove('opacity-50');
+            eyeIcon.classList.remove('opacity-0');
+            eyeIcon.classList.add('opacity-100');
+            eyeSlashIcon.classList.remove('opacity-100');
+            eyeSlashIcon.classList.add('opacity-0');
             column.classList.remove('hidden');
             column.classList.add('flex');
         } else {
             column.style.display = 'none';
-            icon.classList.add('opacity-50');
+            eyeIcon.classList.remove('opacity-100');
+            eyeIcon.classList.add('opacity-0');
+            eyeSlashIcon.classList.remove('opacity-0');
+            eyeSlashIcon.classList.add('opacity-100');
             column.classList.add('hidden');
             column.classList.remove('flex');
         }
 
+        // Add transition classes
+        eyeIcon.style.transition = 'opacity 0.2s ease-in-out';
+        eyeSlashIcon.style.transition = 'opacity 0.2s ease-in-out';
+
         this.checkColumnVisibility();
+        
+        // Update the button's active state
+        toggleButton.classList.toggle('bg-blue-100');
+        toggleButton.classList.toggle('text-blue-800');
     }
 
     switchTab(tabButton) {

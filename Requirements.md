@@ -65,7 +65,7 @@ The conceptalize discussion creates up to seven node maps for the simple and bro
 6. Related topic 3
 7. Related topic 4
    
-Every interaction with a quest (usually initiated by the user in a chat-like discussion) has two phases:  Understanding the request. An interactive phase in which feedback is given to verify the direction in which Conceptalize is going with the request, to rule out irrelevant directions, and to focus and 
+Every interaction with a quest (usually initiated by the user in a chat-like discussion) has two phases:  Understanding the request. An interactive phase in which feedback is given to verify the direction in which Conceptalize is going with the request, to rule out irrelevant directions, and to focus and resolve the request. 
 
 ## UI Layout
 
@@ -77,7 +77,7 @@ The application should have the following layout:
    - Three-column layout taking up the remaining screen space
 
 2. **Column Structure**:
-   - Each column has its own thin control strip at the top
+   - Each column (Discussion, Analysis, Concepts) has its own thin control strip at the top
    - Columns should be of equal width
    - Columns should be responsive and adjust width based on screen size
    - The middle column view (Analysis) has two tabs, one for the request analysis and one for the response analysis.
@@ -91,7 +91,7 @@ The application should have the following layout:
 
 The top control strip has the name Conceptalize and in a smaller font a non automatic version number, starting with v0.100
 
-The views in the main column can be hidden or shown from the control strip  with three eye icons and the name of each column. These toggle the visibility of the column, and change accordingly to eye-slash icons when the column is hidden. 
+The views in the main column can be hidden or shown from the right side of the control strip  with three toggle buttons, each with an eye icons and the column name. These toggle the visibility of the column, and change accordingly to eye-slash icons when the column is hidden. 
 
 When a column is hidden, the column to its right takes its place and spans the rest of the screen. 
 

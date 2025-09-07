@@ -18,19 +18,19 @@
     }
 
     .app-title {
-        @apply text-xl font-bold;
+        @apply text-2xl font-bold;
     }
 
     .version {
-        @apply text-sm text-gray-600 ml-2;
+        @apply text-sm text-gray-600;
     }
 
     .column-toggle-container {
-        @apply flex gap-4;
+        @apply flex gap-2;
     }
 
     .column-toggle {
-        @apply border border-gray-200 px-4 py-2 rounded-lg flex items-center gap-2 cursor-pointer transition-colors;
+        @apply border border-gray-200 px-3 py-1.5 rounded-lg flex items-center gap-2 cursor-pointer transition-colors;
     }
 
     .column-toggle:hover {
@@ -54,7 +54,7 @@
     }
 
     .discussion-controls {
-        @apply border-b border-gray-200 p-4;
+        @apply flex gap-4;
     }
 
     .discussion-control-btn {
@@ -82,7 +82,7 @@
     }
 
     .tab-controls {
-        @apply p-4 border-b border-gray-200 flex gap-2;
+        @apply flex gap-2;
     }
 
     .tab-button {
