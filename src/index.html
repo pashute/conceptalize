@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-gray-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/light.min.css" integrity="sha512-8141a814046r081X5666154c76d69d1654a890689626262661013135424540534405991999131488172621101" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Conceptalize</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            window.conceptalize = new ConceptalizeApp();
+        });
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        },
+                        secondary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="h-full">
+    <div class="app-container">
+        <div class="control-strip">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="app-title text-2xl font-bold mr-4">Conceptalize</div>
+                    <div class="version text-sm text-gray-600">v0.101 toggle</div>
+                </div>
+                <div class="column-toggle-container flex gap-2">
+                    <button class="column-toggle flex items-center gap-2" data-column="discussion">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-gray-500 opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="w-5 h-5 text-gray-500 opacity-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </div>
+                        <span class="ml-2">Discussion</span>
+                    </button>
+                    <button class="column-toggle flex items-center gap-2" data-column="analysis">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-gray-500 opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="w-5 h-5 text-gray-500 opacity-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-500 opacity-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path>
+                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                        </svg>
+                        <span class="ml-2">Analysis</span>
+                    </button>
+                    <button class="column-toggle flex items-center" data-column="concepts">
+                        <svg class="w-5 h-5 text-gray-500 opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <svg class="w-5 h-5 text-gray-500 opacity-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path>
+                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                        </svg>
+                        <span class="ml-2">Concepts</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="main-content flex-1 flex gap-4 p-4">
+            <div id="discussion" class="column flex-1 bg-white rounded-lg shadow-sm flex flex-col min-w-0">
+                <div class="column-header p-4 border-b border-gray-200 font-bold">Discussion</div>
+                <div class="column-content flex-1 p-4 overflow-y-auto">
+                    <div class="discussion-controls">
+                        <button class="discussion-control-btn">New Discussion</button>
+                        <button class="discussion-control-btn">Clear History</button>
+                    </div>
+                    <div class="chat-messages space-y-4">
+                        <div class="message user-message">
+                            <div class="message-bubble bg-blue-100 rounded-lg p-4 max-w-md">Hello, can you explain quantum computing?</div>
+                        </div>
+                        <div class="message bot-message">
+                            <div class="message-bubble bg-gray-100 rounded-lg p-4 max-w-md">Quantum computing is a type of computing that uses quantum-mechanical phenomena...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="analysis" class="column flex-1 bg-white rounded-lg shadow-sm flex flex-col min-w-0">
+                <div class="column-header p-4 border-b border-gray-200 font-bold">Analysis</div>
+                <div class="column-content flex-1 p-4 overflow-y-auto">
+                    <div class="tab-controls p-4 border-b border-gray-200 flex gap-2">
+                        <button class="tab-button active" data-tab="request">Request Analysis</button>
+                        <button class="tab-button" data-tab="response">Response Analysis</button>
+                    </div>
+                    <div class="tab-content flex-1 flex flex-col">
+                        <div class="tab-panel active">
+                            <div class="analysis-content space-y-4">
+                                <div class="analysis-section space-y-2">
+                                    <h3 class="text-lg font-semibold mb-2">Topic Analysis</h3>
+                                    <div class="flex gap-2">
+                                        <span class="topic-tag bg-blue-100 text-blue-800 px-2 py-1 rounded">Physics</span>
+                                        <span class="topic-tag bg-blue-100 text-blue-800 px-2 py-1 rounded">Quantum Mechanics</span>
+                                        <span class="topic-tag bg-blue-100 text-blue-800 px-2 py-1 rounded">Computer Science</span>
+                                    </div>
+                                </div>
+                                <div class="analysis-section space-y-2">
+                                    <h3 class="text-lg font-semibold mb-2">Complexity Level</h3>
+                                    <div class="complexity-meter bg-gray-200 rounded-full h-2">
+                                        <div class="complexity-fill bg-blue-600 rounded-full h-full w-3/4"></div>
+                                    </div>
+                                </div>
+                                <div class="analysis-section space-y-2">
+                                    <h3 class="text-lg font-semibold mb-2">Related Topics</h3>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="related-topic bg-gray-100 px-3 py-1 rounded">Quantum Algorithms</span>
+                                        <span class="related-topic bg-gray-100 px-3 py-1 rounded">Quantum Cryptography</span>
+                                        <span class="related-topic bg-gray-100 px-3 py-1 rounded">Quantum Teleportation</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-panel">
+                            <div class="analysis-content space-y-4">
+                                <div class="analysis-section space-y-2">
+                                    <h3 class="text-lg font-semibold mb-2">Key Concepts</h3>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li>Quantum Bits (Qubits)</li>
+                                        <li>Superposition</li>
+                                        <li>Entanglement</li>
+                                        <li>Quantum Gates</li>
+                                    </ul>
+                                </div>
+                                <div class="analysis-section space-y-2">
+                                    <h3 class="text-lg font-semibold mb-2">Related Topics</h3>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="related-topic bg-gray-100 px-3 py-1 rounded">Quantum Algorithms</span>
+                                        <span class="related-topic bg-gray-100 px-3 py-1 rounded">Quantum Cryptography</span>
+                                        <span class="related-topic bg-gray-100 px-3 py-1 rounded">Quantum Teleportation</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="concepts" class="column flex-1 bg-white rounded-lg shadow-sm flex flex-col min-w-0">
+                <div class="column-header p-4 border-b border-gray-200 font-bold">Concepts</div>
+                <div class="column-content flex-1 p-4 overflow-y-auto">
+                    <div class="concept-list space-y-4">
+                        <div class="concept-card bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                            <h4 class="text-lg font-semibold mb-2">Quantum Superposition</h4>
+                            <p class="text-gray-600">The principle that a physical system exists partly in all its particular, theoretically possible states simultaneously...</p>
+                        </div>
+                        <div class="concept-card bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                            <h4 class="text-lg font-semibold mb-2">Quantum Entanglement</h4>
+                            <p class="text-gray-600">A physical phenomenon that occurs when pairs or groups of particles are generated, interact, or share spatial proximity...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="status-strip">
+            <div class="flex items-center gap-4">
+                <span class="text-sm text-gray-600">2 active discussions</span>
+                <span class="text-sm text-gray-600">Last updated: 2025-07-13</span>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
